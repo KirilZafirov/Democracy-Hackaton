@@ -1,0 +1,151 @@
+/* Dashboard visual layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1.5rem;
+  height: calc(100vh - 120px);
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+/* Coordination Spectrum Graphic */
+.spectrum-bar {
+  position: relative;
+  height: 8px;
+  background: linear-gradient(to right, #10b981 0%, #eab308 40%, #f97316 70%, #ef4444 100%);
+  border-radius: 4px;
+}
+
+.spectrum-marker {
+  transform: translateX(-50%);
+  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Metric card glassmorphism */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Tab indicator */
+.tab-btn {
+  position: relative;
+  color: #64748b;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.tab-btn.active {
+  color: #2563eb;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #2563eb;
+}
+
+/* Timeline charts */
+.timeline-bar-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 160px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.timeline-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-bar-bots {
+  width: 12px;
+  background-color: #ef4444;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.5s ease-out;
+}
+
+.timeline-bar-organic {
+  width: 12px;
+  background-color: #10b981;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.5s ease-out;
+}
+
+/* Pulse effects */
+.pulse-emerald {
+  animation: pulse-em 2s infinite;
+}
+
+.pulse-red {
+  animation: pulse-rd 2s infinite;
+}
+
+@keyframes pulse-em {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes pulse-rd {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+/* Node network visualization mockup */
+.network-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.node-chip {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.node-link-share {
+  border-color: rgba(37, 99, 235, 0.4);
+  color: #2563eb;
+}
+
+.node-link-sync {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+/* AI Advise container */
+.markdown-body {
+  line-height: 1.6;
+}
+
+.markdown-body h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 4px;
+}
+
+.markdown-body li {
+  margin-left: 1.25rem;
+}

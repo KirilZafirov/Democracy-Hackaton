@@ -1,0 +1,6 @@
+{
+  "name": "Democracy Shield",
+  "description": "CIVIC (Coordinated Inauthentic Visibility & Intelligence Center) identifies emerging narratives, coordinated amplification, and gendered harassment campaigns to protect democratic discourse while respecting fundamental human rights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

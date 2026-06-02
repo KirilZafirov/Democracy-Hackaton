@@ -1,0 +1,718 @@
+<div class="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans">
+  
+  <!-- Header operational band -->
+  <header class="bg-[#0F172A] text-white flex items-center justify-between px-6 py-4 border-b border-slate-800 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center shadow-sm">
+        <mat-icon class="text-white">shield</mat-icon>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-display text-lg font-bold tracking-tight text-white">CIVIC <span class="text-blue-400 font-medium ml-1 text-sm uppercase tracking-widest">Intelligence Center</span></h1>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-500/20 text-blue-400 border border-blue-400/30 font-semibold">Democracy Shield</span>
+        </div>
+        <p class="text-[10px] text-slate-400 font-medium tracking-wide uppercase">Protecting Democratic Discourse & Safeguarding Vulnerable Voices</p>
+      </div>
+    </div>
+
+    <!-- Active operational status -->
+    <div class="flex items-center gap-4 text-xs">
+      <div class="flex items-center gap-2 bg-emerald-500/10 text-emerald-400 px-3 py-1.5 rounded-lg border border-emerald-400/20">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-emerald"></span>
+        <span class="font-mono tracking-wider text-[10px] uppercase font-bold text-emerald-400">Observer Integrity Live</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Core CIVIC Mission Creed -->
+  <section class="bg-slate-50 border-b border-slate-200 px-6 py-3 flex flex-wrap items-center gap-y-2 gap-x-6 justify-between text-[11px] text-slate-600">
+    <div class="flex items-center gap-2">
+      <mat-icon class="text-blue-600 text-sm">info</mat-icon>
+      <span class="font-bold text-slate-700">Operational Guidelines Compliance:</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="text-slate-400">I.</span> <span class="text-slate-900 font-semibold">No Personal Labels</span> (Behaviors only)
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="text-slate-400">II.</span> <span class="text-slate-900 font-semibold">Evidence First</span> (Decision advisory)
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="text-slate-400">III.</span> <span class="text-slate-900 font-semibold">Traceable Scoring</span> (No black-box scores)
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="text-slate-400">IV.</span> <span class="text-slate-900 font-semibold">Analyst Accountable</span> (Human oversight mandatory)
+    </div>
+  </section>
+
+  <!-- Interactive Dashboard Workspace Grid -->
+  <main class="flex-1 p-6 overflow-hidden">
+    <div class="dashboard-grid">
+
+      <!-- Left Panel: Live Watchlist Feed -->
+      <section class="flex flex-col gap-4 overflow-hidden">
+        
+        <!-- Search & Gendered Harassment Target Filters -->
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col gap-3">
+          <div class="relative">
+            <mat-icon class="absolute left-3 top-2.5 text-slate-400 text-sm">search</mat-icon>
+            <input 
+              type="text" 
+              placeholder="Filter narrative watchlists..." 
+              (input)="onSearchInput($event)"
+              class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-blue-500 text-slate-800 placeholder-slate-400"
+            />
+          </div>
+
+          <!-- Quick Filters: Gender Harassment Challenge Mandates -->
+          <div>
+            <span class="text-[10px] font-sans uppercase tracking-wider text-slate-500 font-bold block mb-2">
+              Gender Target Filters
+            </span>
+            <div class="grid grid-cols-2 gap-2">
+              <button 
+                (click)="setGenderFilter('all')"
+                [class.bg-blue-600]="genderFilter() === 'all'"
+                [class.text-white]="genderFilter() === 'all'"
+                [class.border-blue-600]="genderFilter() === 'all'"
+                [class.bg-slate-50]="genderFilter() !== 'all'"
+                [class.text-slate-600]="genderFilter() !== 'all'"
+                [class.border-slate-200]="genderFilter() !== 'all'"
+                class="hover:bg-slate-100 text-[11px] font-medium py-1.5 px-2 rounded-md border transition text-left flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              >
+                <mat-icon class="text-sm">select_all</mat-icon> Show All
+              </button>
+              <button 
+                (click)="setGenderFilter('politicians')"
+                [class.bg-blue-600]="genderFilter() === 'politicians'"
+                [class.text-white]="genderFilter() === 'politicians'"
+                [class.border-blue-600]="genderFilter() === 'politicians'"
+                [class.bg-slate-50]="genderFilter() !== 'politicians'"
+                [class.text-slate-600]="genderFilter() !== 'politicians'"
+                [class.border-slate-200]="genderFilter() !== 'politicians'"
+                class="hover:bg-slate-100 text-[11px] font-medium py-1.5 px-2 rounded-md border transition text-left flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              >
+                <mat-icon class="text-sm">gavel</mat-icon> Women Politicians
+              </button>
+              <button 
+                (click)="setGenderFilter('journalists')"
+                [class.bg-blue-600]="genderFilter() === 'journalists'"
+                [class.text-white]="genderFilter() === 'journalists'"
+                [class.border-blue-600]="genderFilter() === 'journalists'"
+                [class.bg-slate-50]="genderFilter() !== 'journalists'"
+                [class.text-slate-600]="genderFilter() !== 'journalists'"
+                [class.border-slate-200]="genderFilter() !== 'journalists'"
+                class="hover:bg-slate-100 text-[11px] font-medium py-1.5 px-2 rounded-md border transition text-left flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              >
+                <mat-icon class="text-sm">assignment</mat-icon> Women Journalists
+              </button>
+              <button 
+                (click)="setGenderFilter('activists')"
+                [class.bg-blue-600]="genderFilter() === 'activists'"
+                [class.text-white]="genderFilter() === 'activists'"
+                [class.border-blue-600]="genderFilter() === 'activists'"
+                [class.bg-slate-50]="genderFilter() !== 'activists'"
+                [class.text-slate-600]="genderFilter() !== 'activists'"
+                [class.border-slate-200]="genderFilter() !== 'activists'"
+                class="hover:bg-slate-100 text-[11px] font-medium py-1.5 px-2 rounded-md border transition text-left flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              >
+                <mat-icon class="text-sm">groups</mat-icon> Women Activists
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Spectrum Visual Guide -->
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex justify-between items-center text-[10px] uppercase font-bold text-slate-500 mb-2">
+            <span>Spectrum of Coordination</span>
+            <span class="text-blue-600 font-semibold">Diagnostic Lines</span>
+          </div>
+          <div class="spectrum-bar mt-1">
+            <!-- Simulated markers for reference -->
+            <div class="absolute top-1/2 left-[20%] w-1.5 h-4 bg-slate-400/40 -translate-y-1/2 rounded" title="Organic boundary"></div>
+            <div class="absolute top-1/2 left-[50%] w-1.5 h-4 bg-slate-400/40 -translate-y-1/2 rounded" title="Suspicious boundary"></div>
+            <div class="absolute top-1/2 left-[80%] w-1.5 h-4 bg-slate-400/40 -translate-y-1/2 rounded" title="Coordinated boundary"></div>
+          </div>
+          <div class="flex justify-between text-[9px] text-slate-400 mt-2 font-mono">
+            <span>0-34% Organic</span>
+            <span>35-59% Suspicious</span>
+            <span>60-79% Likely</span>
+            <span>80-100% Highly Coordinated</span>
+          </div>
+        </div>
+
+        <!-- Narrative Stream (Iterates through retrieved clusters) -->
+        <div class="flex-1 overflow-y-auto pr-1 flex flex-col gap-3">
+          <div class="text-[10px] font-mono text-slate-400 uppercase font-bold tracking-wider px-1">
+            Narrative Clusters Detected
+          </div>
+
+          @for (n of filteredNarratives(); track n.id) {
+            <div 
+              (click)="selectedId.set(n.id)"
+              (keydown.enter)="selectedId.set(n.id)"
+              tabindex="0"
+              [class.border-blue-500]="selectedId() === n.id"
+              [class.bg-blue-50/45]="selectedId() === n.id"
+              [class.hover:bg-slate-50]="selectedId() !== n.id"
+              class="cursor-pointer bg-white border border-slate-200 rounded-xl p-4 transition-all relative overflow-hidden focus:outline-none focus:ring-1 focus:ring-blue-500 shadow-2xs"
+            >
+              <!-- Colored category code indicator -->
+              <div 
+                [class.bg-emerald-500]="n.status === 'organic'"
+                [class.bg-yellow-500]="n.status === 'suspicious'"
+                [class.bg-orange-500]="n.status === 'likely_coordinated'"
+                [class.bg-red-500]="n.status === 'highly_coordinated'"
+                class="absolute left-0 top-0 bottom-0 w-1.5"
+              ></div>
+
+              <div class="flex justify-between items-start gap-2 pl-2">
+                <div>
+                  <h3 class="font-display font-semibold text-xs text-slate-800">
+                    {{ n.name }}
+                  </h3>
+                  <p class="text-[11px] text-slate-500 line-clamp-2 mt-1">
+                    {{ n.narrative }}
+                  </p>
+                </div>
+                
+                <!-- Confidence scoring badge -->
+                <div class="flex flex-col items-end">
+                  <span 
+                    [class.text-emerald-600]="n.status === 'organic'"
+                    [class.text-yellow-600]="n.status === 'suspicious'"
+                    [class.text-orange-600]="n.status === 'likely_coordinated'"
+                    [class.text-red-600]="n.status === 'highly_coordinated'"
+                    class="font-mono text-sm font-bold"
+                  >
+                    {{ n.confidence }}%
+                  </span>
+                  <span class="text-[8px] font-mono text-slate-400 uppercase tracking-widest leading-none">
+                    Coord
+                  </span>
+                </div>
+              </div>
+
+              <!-- Brief meta bar -->
+              <div class="flex justify-between items-center text-[10px] text-slate-500 pl-2 mt-3 pt-2 border-t border-slate-100">
+                <span class="flex items-center gap-1 leading-none">
+                  <mat-icon class="text-xs text-slate-400">groups</mat-icon> {{ n.targetedGroup }}
+                </span>
+                <span class="flex items-center gap-1 font-mono leading-none">
+                  <mat-icon class="text-xs text-slate-400">description</mat-icon> {{ n.volume }} posts
+                </span>
+              </div>
+            </div>
+          } @empty {
+            <div class="text-center py-12 text-slate-400 text-xs bg-white rounded-xl border border-slate-200">
+              <mat-icon class="text-3xl block mx-auto mb-2 text-slate-300">inbox</mat-icon>
+              No narratives found matching your search.
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Right Panel: Core Context Inspector -->
+      <section class="flex flex-col overflow-hidden bg-white rounded-2xl border border-slate-200 shadow-sm">
+        
+        @if (selectedNarrative(); as cluster) {
+          <!-- Expanded Narrative Core Details -->
+          <div class="p-6 border-b border-slate-200 bg-slate-50/80">
+            <div class="flex justify-between items-start gap-4 mb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span 
+                    [class.bg-emerald-50]="cluster.status === 'organic'"
+                    [class.text-emerald-700]="cluster.status === 'organic'"
+                    [class.border-emerald-200]="cluster.status === 'organic'"
+                    [class.bg-yellow-50]="cluster.status === 'suspicious'"
+                    [class.text-yellow-700]="cluster.status === 'suspicious'"
+                    [class.border-yellow-200]="cluster.status === 'suspicious'"
+                    [class.bg-orange-50]="cluster.status === 'likely_coordinated'"
+                    [class.text-orange-700]="cluster.status === 'likely_coordinated'"
+                    [class.border-orange-200]="cluster.status === 'likely_coordinated'"
+                    [class.bg-red-50]="cluster.status === 'highly_coordinated'"
+                    [class.text-red-700]="cluster.status === 'highly_coordinated'"
+                    [class.border-red-200]="cluster.status === 'highly_coordinated'"
+                    class="px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest border rounded font-semibold"
+                  >
+                    Behavior Level: {{ cluster.status.replace('_', ' ') }}
+                  </span>
+                  
+                  <span class="px-2 py-0.5 rounded text-[10px] bg-slate-200 text-slate-600 font-mono">
+                    ID: {{ cluster.id }}
+                  </span>
+                </div>
+                <h2 class="font-display font-extrabold text-lg text-slate-800 tracking-tight">
+                  {{ cluster.name }}
+                </h2>
+                <div class="text-xs text-blue-600 font-semibold font-mono mt-1">
+                  💡 Primary Narrative: "{{ cluster.narrative }}"
+                </div>
+              </div>
+
+              <!-- Top Circular Coordination Confidence Indicator -->
+              <div class="flex flex-col items-center shrink-0">
+                <div class="w-16 h-16 rounded-full border-4 flex flex-col items-center justify-center bg-white shadow-2xs"
+                  [class.border-emerald-500]="cluster.status === 'organic'"
+                  [class.border-yellow-500]="cluster.status === 'suspicious'"
+                  [class.border-orange-500]="cluster.status === 'likely_coordinated'"
+                  [class.border-red-500]="cluster.status === 'highly_coordinated'"
+                >
+                  <span class="text-lg font-mono font-bold text-slate-800">{{ cluster.confidence }}%</span>
+                  <span class="text-[7px] text-slate-400 uppercase font-mono tracking-widest select-none -mt-1">
+                    Confidence
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Targeting Information Card -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <span class="text-[10px] text-slate-500 block mb-0.5">TARGETED GROUP</span>
+                <span class="font-bold text-slate-800 flex items-center gap-1.5">
+                  <mat-icon class="text-sm text-blue-600">groups</mat-icon> {{ cluster.targetedGroup }}
+                </span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 block mb-0.5">TARGET INDIVIDUAL</span>
+                <span class="font-bold text-slate-800 flex items-center gap-1.5">
+                  <mat-icon class="text-sm text-amber-500">person</mat-icon> {{ cluster.targetIndividual }}
+                </span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 block mb-0.5">VULNERABILITY LEVEL</span>
+                <span 
+                  [class.text-emerald-600]="cluster.severity === 'Low'"
+                  [class.text-yellow-600]="cluster.severity === 'Medium'"
+                  [class.text-orange-600]="cluster.severity === 'High'"
+                  [class.text-red-600]="cluster.severity === 'Critical'"
+                  class="font-mono font-bold flex items-center gap-1.5"
+                >
+                  <mat-icon class="text-sm">warning</mat-icon> {{ cluster.severity }} Risk
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Controller Bar -->
+          <div class="flex border-b border-slate-200 bg-slate-50 px-2">
+            <button 
+              (click)="selectedTab.set('metrics')"
+              [class.active]="selectedTab() === 'metrics'"
+              class="tab-btn flex items-center gap-1.5 text-xs font-semibold py-3 px-4 cursor-pointer"
+            >
+              <mat-icon class="text-sm">analytics</mat-icon> Behavior Metrics
+            </button>
+            <button 
+              (click)="selectedTab.set('timeline')"
+              [class.active]="selectedTab() === 'timeline'"
+              class="tab-btn flex items-center gap-1.5 text-xs font-semibold py-3 px-4 cursor-pointer"
+            >
+              <mat-icon class="text-sm">timeline</mat-icon> Timeline & Networks
+            </button>
+            <button 
+              (click)="selectedTab.set('evidence')"
+              [class.active]="selectedTab() === 'evidence'"
+              class="tab-btn flex items-center gap-1.5 text-xs font-semibold py-3 px-4 cursor-pointer"
+            >
+              <mat-icon class="text-sm">receipt</mat-icon> Evidence Ledger ({{ cluster.explainability.evidence.length }})
+            </button>
+            <button 
+              (click)="selectedTab.set('rights')"
+              [class.active]="selectedTab() === 'rights'"
+              class="tab-btn flex items-center gap-1.5 text-xs font-bold py-3 px-4 text-emerald-600 cursor-pointer"
+            >
+              <mat-icon class="text-sm text-emerald-600">policy</mat-icon> Human Rights AI Brief
+            </button>
+          </div>
+
+          <!-- Dynamic Panel Work Area -->
+          <div class="flex-1 overflow-y-auto p-6">
+            
+            <!-- PANEL 1: BEHAVIOR METRICS -->
+            @if (selectedTab() === 'metrics') {
+              <div class="flex flex-col gap-6">
+                <div>
+                  <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2 mb-2">
+                    <mat-icon class="text-blue-600">rule_folder</mat-icon> Coordination Evidence Scrutiny
+                  </h3>
+                  <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                    Instead of arbitrary verdicts, scores represent strict mathematical similarities across metadata anchors. Every score is explainable.
+                  </p>
+                  
+                  <!-- Explainability brief -->
+                  <div class="bg-blue-50/70 text-slate-800 border border-blue-100 rounded-xl p-4 text-xs flex gap-3 items-start shadow-2xs">
+                    <mat-icon class="text-blue-600 shrink-0">help_outline</mat-icon>
+                    <div>
+                      <span class="font-bold block text-blue-900">Why was this flagged?</span>
+                      <p class="mt-1 text-slate-600 leading-relaxed">
+                        {{ cluster.explainability.whyFlagged }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Score bars -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  @for (metric of cluster.metrics; track metric.name) {
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/60 flex flex-col justify-between shadow-2xs">
+                      <div class="flex justify-between text-xs font-semibold text-slate-700 mb-2">
+                        <span>{{ metric.name }}</span>
+                        <span class="font-mono text-blue-600 font-bold">{{ metric.score }}%</span>
+                      </div>
+                      <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 h-full rounded-full transition-all duration-500"
+                          [style.width.%]="metric.score"
+                        ></div>
+                      </div>
+                      <span class="text-[9px] text-slate-400 font-mono mt-1 leading-normal">
+                        @if (metric.name === 'Semantic Similarity') { Text uniformity score over lexical tokens. }
+                        @if (metric.name === 'Time Synchronization') { Co-occurrence interval clustering variance. }
+                        @if (metric.name === 'Shared URLs Tracker') { Exact source link redundancy density. }
+                        @if (metric.name === 'Shared Hashtags Overlap') { Hashtag clustering overlap mapping. }
+                        @if (metric.name === 'Cross-platform Spread') { Spread distribution divergence across platforms. }
+                      </span>
+                    </div>
+                  }
+                </div>
+
+                <!-- Innovative organic spectrum visual slider -->
+                <div class="bg-white border border-slate-200 shadow-xs rounded-xl p-6 mt-2 relative">
+                  <h4 class="text-xs font-bold text-slate-800 mb-4 uppercase tracking-wide">Spectrum of Coordination Line Evaluation</h4>
+                  <div class="spectrum-bar">
+                    <!-- Current position indicator marker -->
+                    <div class="absolute -top-1.5 h-6 w-2 bg-white rounded shadow border border-slate-300 spectrum-marker"
+                      [style.left.%]="cluster.confidence"
+                    ></div>
+                  </div>
+                  <div class="flex justify-between text-[10px] text-slate-400 mt-2 font-mono">
+                    <span [class.text-emerald-600]="cluster.confidence < 35" [class.font-bold]="cluster.confidence < 35">Organic Debate</span>
+                    <span [class.text-yellow-650]="cluster.confidence >= 35 && cluster.confidence < 60" [class.font-bold]="cluster.confidence >= 35 && cluster.confidence < 60">Suspicious Drift</span>
+                    <span [class.text-orange-600]="cluster.confidence >= 60 && cluster.confidence < 80" [class.font-bold]="cluster.confidence >= 60 && cluster.confidence < 80">Likely Coord Operation</span>
+                    <span [class.text-red-600]="cluster.confidence >= 80" [class.font-bold]="cluster.confidence >= 80">Highly Coordinated Campaign</span>
+                  </div>
+                  <p class="text-[10px] text-slate-500 leading-relaxed mt-4 bg-slate-50 p-3 rounded border border-slate-200 shadow-2xs">
+                    <strong>Critical Guardrail:</strong> The diagnostic line protects fundamental human rights. High coordination metrics represent automatic or bot-assisted delivery structures. An account cannot be banned simply for holding opinions; however, deception of algorithmic recommendation demands analysis.
+                  </p>
+                </div>
+              </div>
+            }
+
+            <!-- PANEL 2: TIMELINE & NETWORKS -->
+            @if (selectedTab() === 'timeline') {
+              <div class="flex flex-col gap-6">
+                <!-- Timeline Chart Representation -->
+                <div>
+                  <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2 mb-2">
+                    <mat-icon class="text-blue-600">history</mat-icon> Spike Distribution over Time
+                  </h3>
+                  <p class="text-xs text-slate-500 mb-4">
+                    Compares simulated bot injections vs natural citizen complaints in real-time. Note the localized synchronized spikes.
+                  </p>
+
+                  <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 shadow-2xs">
+                    <!-- Bars -->
+                    <div class="timeline-bar-container">
+                      @for (pt of cluster.timeline; track pt.time) {
+                        <div class="timeline-column h-full justify-end">
+                          <div class="flex items-end gap-1 mb-1">
+                            <!-- Bots bar -->
+                            @if (pt.botsCount > 0) {
+                              <div class="timeline-bar-bots" [style.height.px]="pt.botsCount" title="Inauthentic Bots: {{ pt.botsCount }}"></div>
+                            }
+                            <!-- Organic bar -->
+                            @if (pt.organicCount > 0) {
+                              <div class="timeline-bar-organic" [style.height.px]="pt.organicCount" title="Natural posts: {{ pt.organicCount }}"></div>
+                            }
+                          </div>
+                          <span class="text-[9px] font-mono text-slate-400">{{ pt.time }}</span>
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="flex items-center gap-4 text-[10px] text-slate-500 mt-3 font-mono">
+                      <div class="flex items-center gap-1.5 leading-none">
+                        <span class="w-3 h-3 rounded bg-[#ef4444]"></span> Inauthentic Spikes (Bots)
+                      </div>
+                      <div class="flex items-center gap-1.5 leading-none">
+                        <span class="w-3 h-3 rounded bg-[#10b981]"></span> Standard Citizen Posts (Organic)
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Network Synchronization Map -->
+                <div>
+                  <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2 mb-2">
+                    <mat-icon class="text-blue-600">hub</mat-icon> Co-occurrence URLs and Handle Relationships
+                  </h3>
+                  <p class="text-xs text-slate-500 mb-4">
+                    Analyzes exact accounts synchronized in sharing matching landing pages or foreign intelligence documents.
+                  </p>
+
+                  <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 shadow-2xs">
+                    @if (cluster.network.length > 0) {
+                      <div class="network-container">
+                        @for (edge of cluster.network; track edge.source + edge.target) {
+                          <div class="node-chip" [class.node-link-share]="edge.type === 'url_share'" [class.node-link-sync]="edge.type === 'retweet_sync'">
+                            <span class="text-slate-800 font-bold">{{ edge.source }}</span> 
+                            <span class="text-slate-400 mx-1">➜</span> 
+                            <span class="text-blue-600 font-semibold">{{ edge.target }}</span>
+                            <span class="ml-2 text-[8px] bg-slate-200 text-slate-650 px-1 rounded font-bold">
+                              {{ edge.type === 'url_share' ? 'URL SHARE' : 'SYNC SCRIPT' }}
+                            </span>
+                          </div>
+                        }
+                      </div>
+                    } @else {
+                      <div class="text-center py-6 text-slate-400 text-xs">
+                        <mat-icon class="text-xl block mx-auto mb-1 text-slate-350">error_outline</mat-icon>
+                        No dense relationships mapped for this organic/uncoordinated debate.
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- PANEL 3: EVIDENCE LEDGER -->
+            @if (selectedTab() === 'evidence') {
+              <div class="flex flex-col gap-4">
+                <div class="flex justify-between items-center mb-1">
+                  <div>
+                    <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
+                      <mat-icon class="text-blue-600">gavel</mat-icon> Metadata Ledger
+                    </h3>
+                    <p class="text-xs text-slate-500">
+                      Concrete evidence of posts exhibiting coordinated features. Names are kept as reported.
+                    </p>
+                  </div>
+                  <span class="text-xs font-mono font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded border border-slate-200">
+                    Total Post Records: {{ cluster.explainability.evidence.length }}
+                  </span>
+                </div>
+
+                <!-- Evidence list -->
+                <div class="flex flex-col gap-3">
+                  @for (post of cluster.explainability.evidence; track post.timestamp + post.handle) {
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col gap-2 hover:border-slate-350 hover:bg-white transition duration-200 shadow-2xs">
+                      <div class="flex justify-between items-center text-xs">
+                        <div class="flex items-center gap-2">
+                          <span class="font-bold text-slate-800 font-mono">{{ post.handle }}</span>
+                          <span class="px-1.5 py-0.5 rounded text-[8px] uppercase bg-slate-200 text-slate-600 font-bold font-mono">
+                            {{ post.platform }}
+                          </span>
+                        </div>
+                        <span class="text-slate-400 font-mono text-[10px]">{{ post.timestamp | date:'shortTime' : 'UTC' }}</span>
+                      </div>
+                      
+                      <p class="text-xs text-slate-700 leading-relaxed font-sans italic">
+                        "{{ post.text }}"
+                      </p>
+
+                      <div class="flex justify-between items-center text-[10px] text-slate-500 pt-2 border-t border-slate-100">
+                        <span class="flex items-center gap-1">
+                          <mat-icon class="text-[10px] text-slate-400">shield_check</mat-icon> AI Behavior Uniformity
+                        </span>
+                        <span class="text-red-600 font-mono font-bold">{{ post.confidenceScore }}% Similarity</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- PANEL 4: HUMAN RIGHTS AI INSIGHTS (GEMINI INTEGRATION) -->
+            @if (selectedTab() === 'rights') {
+              <div class="flex flex-col gap-4">
+                
+                <!-- Front informational Banner -->
+                <div class="bg-emerald-50/70 border border-emerald-100/70 rounded-xl p-5 text-xs flex flex-col md:flex-row gap-4 items-start shadow-3xs">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-100 shrink-0 flex items-center justify-center border border-emerald-200">
+                    <mat-icon class="text-emerald-700">policy</mat-icon>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-semibold text-emerald-800 text-sm mb-1">Human Rights Council Safeguards (ECHR / UN Protocols)</h4>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                      Most diagnostics simply request platform shutdowns. CIVIC leverages the <strong>Google Gemini AI Advisor</strong> to perform <em>International Human Rights Audits</em>. We draft proportional protective actions to guard public figures and female staff without arbitrary speech blocks.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Baseline static human rights database breakdown -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col gap-3 shadow-2xs">
+                  <h5 class="text-xs uppercase font-bold text-slate-550 tracking-wider">Campaign Threat Profile</h5>
+                  
+                  <div class="flex flex-col gap-2 text-xs">
+                    <div>
+                      <strong class="text-slate-700 block mb-0.5">Target Group Risks:</strong>
+                      <p class="text-slate-600 leading-relaxed">{{ cluster.potentialHarm }}</p>
+                    </div>
+                    <div class="mt-2 text-xs">
+                      <strong class="text-slate-700 block mb-1">Fundamental Rights Directly Affected:</strong>
+                      <div class="flex flex-wrap gap-2 mt-1.5">
+                        @for (right of cluster.rightsAffected; track right) {
+                          <span class="px-2.5 py-1 rounded-md bg-white text-slate-700 text-[10px] border border-slate-200 shadow-3xs font-mono font-medium">
+                            ✓ {{ right }}
+                          </span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Gemini API Trigger Section -->
+                <div class="bg-blue-50/40 border border-blue-100 rounded-xl p-6 flex flex-col gap-4 shadow-2xs">
+                  <div class="flex justify-between items-center flex-wrap gap-2">
+                    <div>
+                      <h4 class="text-sm font-bold text-slate-800">Generate Live Proportional AI Action Brief</h4>
+                      <p class="text-[11px] text-slate-500">Queries server-side Gemini 3.5-flash to audit threat scenarios.</p>
+                    </div>
+
+                    <button 
+                      (click)="draftAIActionBrief()"
+                      [disabled]="isGeneratingReport()"
+                      class="shrink-0 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs px-4 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                    >
+                      @if (isGeneratingReport()) {
+                        <mat-icon class="animate-spin text-sm">rotate_right</mat-icon> Analyzing...
+                      } @else {
+                        <mat-icon class="text-sm">auto_awesome</mat-icon> Draft Advisor Dossier
+                      }
+                    </button>
+                  </div>
+
+                  <!-- Advisory Report Display Area -->
+                  @if (aiAdvisoryReport()) {
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 text-xs text-slate-800 mt-2 font-sans relative shadow-3xs leading-relaxed">
+                      <div class="absolute right-4 top-4 flex gap-1">
+                        <span class="px-2 py-0.5 rounded text-[8px] bg-emerald-50 text-emerald-700 font-mono font-bold uppercase tracking-widest border border-emerald-200 select-none shadow-3xs">
+                          Verifiable
+                        </span>
+                      </div>
+                      <div class="markdown-body text-slate-800" [innerHTML]="parseMarkdown(aiAdvisoryReport())"></div>
+                    </div>
+                  } @else if (isGeneratingReport()) {
+                    <!-- Loading placeholder -->
+                    <div class="text-center py-12 text-slate-450 text-xs bg-white rounded-xl border border-slate-200 shadow-3xs">
+                      <mat-icon class="text-4xl block mx-auto mb-2 text-slate-300 animate-pulse">policy</mat-icon>
+                      Generating Brief. Checking ECHR Article 10 guidelines and proportional responses...
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Bottom Operator Control Board -->
+          <footer class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap gap-3 items-center justify-between">
+            <div class="flex items-center gap-1 text-xs text-slate-500">
+              <mat-icon class="text-slate-400 text-[16px]">account_box</mat-icon> 
+              <span>Operator actions:</span>
+            </div>
+
+            <div class="flex gap-2.5">
+              <!-- Innovation simulation spike generator -->
+              <button 
+                (click)="simulateBotSpike()"
+                [disabled]="isSimulating()"
+                class="hover:bg-rose-100 border border-rose-200 hover:border-rose-350 text-rose-700 font-semibold text-xs px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition-all bg-rose-50/75 disabled:opacity-50 cursor-pointer shadow-3xs"
+              >
+                @if (isSimulating()) {
+                  <mat-icon class="animate-spin text-xs">rotate_right</mat-icon> Injected...
+                } @else {
+                  <mat-icon class="text-xs">bolt</mat-icon> Simulated Bot Attack
+                }
+              </button>
+              
+              <button 
+                (click)="printDossier()"
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition border border-slate-250 cursor-pointer shadow-3xs"
+              >
+                <mat-icon class="text-xs">print</mat-icon> Export CIVIC Report
+              </button>
+            </div>
+          </footer>
+
+        } @else {
+          <!-- Empty visual workspace greeting -->
+          <div class="flex-1 flex flex-col items-center justify-center p-12 text-center text-slate-500 bg-slate-50/20">
+            <div class="w-16 h-16 rounded-full bg-slate-100 border border-slate-250 flex items-center justify-center mb-4 shadow-3xs">
+              <mat-icon class="text-3xl text-slate-400">shield</mat-icon>
+            </div>
+            <h3 class="font-display font-bold text-slate-800 text-base">Operator Workspace Idle</h3>
+            <p class="text-xs text-slate-500 max-w-sm mt-1">
+              Select an identified narrative from the democracy watchlist on the left, or upload a dataset below, to initialize structural explainability scoring, network syncs and human rights assessments.
+            </p>
+          </div>
+        }
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Interactive Sandbox section: Audit Feed Scan Utility -->
+  <section class="p-6 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center gap-2 mb-4">
+        <div class="w-7 h-7 rounded-md bg-emerald-100 flex items-center justify-center border border-emerald-200 shadow-3xs">
+          <mat-icon class="text-emerald-700 text-sm">radar</mat-icon>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-sm text-slate-800">Diagnostic Field Scan Sandbox</h3>
+          <p class="text-[11px] text-slate-500">Pasted or uploaded social posts are parsed. Gemini structures narrative extraction and scores coordination in real-time.</p>
+        </div>
+      </div>
+
+      <form [formGroup]="customScanForm" (ngSubmit)="scanReactiveFeed()" class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+          <div class="md:col-span-3">
+            <textarea 
+              formControlName="postsText"
+              rows="3"
+              placeholder="Example: Pasting 10+ lines of tweets calling a female candidate corrupt, sharing duplicate links, to let CIVIC calculate the coordination factor on the spot..."
+              class="w-full bg-white border border-slate-250 rounded-xl p-4 text-xs focus:outline-none focus:border-blue-500 text-slate-800 font-mono shadow-2xs placeholder-slate-400"
+            ></textarea>
+            @if (customScanForm.get('postsText')?.touched && customScanForm.get('postsText')?.invalid) {
+              <span class="text-[10px] text-red-650 mt-1 block font-semibold animate-pulse">
+                Minimum 15 characters of tweets/posts are required for coordination testing.
+              </span>
+            }
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div>
+              <label for="sandbox-target-select" class="text-[10px] uppercase font-bold text-slate-500 tracking-wider block mb-1">Target Persona Group</label>
+              <select 
+                id="sandbox-target-select"
+                formControlName="targetGroup"
+                class="w-full bg-white border border-slate-250 rounded-lg p-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-slate-800 shadow-2xs"
+              >
+                <option value="Women politicians & candidates">Women politicians & candidates</option>
+                <option value="Women journalists & news workers">Women journalists & news workers</option>
+                <option value="Women activists & community leaders">Women activists & community leaders</option>
+                <option value="General Democratic Space">General Democratic Space</option>
+              </select>
+            </div>
+
+            <button 
+              type="submit"
+              [disabled]="customScanForm.invalid || isScanningCustom()"
+              class="w-full justify-center bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 text-white disabled:text-slate-400 font-bold text-xs py-2.5 px-4 rounded-lg flex items-center gap-1.5 transition duration-200 cursor-pointer shadow-sm"
+            >
+              @if (isScanningCustom()) {
+                <mat-icon class="animate-spin text-sm">rotate_right</mat-icon> Mapping Cluster...
+              } @else {
+                <mat-icon class="text-sm">analytics</mat-icon> Scan Social Feed
+              }
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</div>
