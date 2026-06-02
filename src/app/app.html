@@ -45,7 +45,61 @@
   </section>
 
   <!-- Interactive Dashboard Workspace Grid -->
-  <main class="flex-1 p-6 overflow-hidden">
+  <main class="flex-1 p-6 overflow-hidden flex flex-col gap-4">
+    
+    <!-- US-005: Show MVP dashboard cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 shrink-0">
+      
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 font-bold block mb-1">Total Narratives</span>
+          <span class="text-xl font-black text-slate-800 tracking-tight font-mono leading-none">
+            {{ narratives().length }}
+          </span>
+        </div>
+        <div class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center">
+          <mat-icon class="text-xs">analytics</mat-icon>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 font-bold block mb-1">High Coord Risk</span>
+          <span class="text-xl font-black text-rose-605 tracking-tight font-mono leading-none text-red-650">
+            {{ highCoordRiskCount() }}
+          </span>
+        </div>
+        <div class="w-9 h-9 bg-rose-50 text-rose-600 rounded-lg flex items-center justify-center">
+          <mat-icon class="text-xs">gavel</mat-icon>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 font-bold block mb-1">Gendered Campaigns</span>
+          <span class="text-xl font-black text-pink-600 tracking-tight font-mono leading-none">
+            {{ genderedCampaignsCount() }}
+          </span>
+        </div>
+        <div class="w-9 h-9 bg-pink-50 text-pink-500 rounded-lg flex items-center justify-center">
+          <mat-icon class="text-xs">groups</mat-icon>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 font-bold block mb-1">Needs Review</span>
+          <span class="text-xl font-black text-amber-600 tracking-tight font-mono leading-none">
+            {{ needsReviewCount() }}
+          </span>
+        </div>
+        <div class="w-9 h-9 bg-amber-50 text-amber-500 rounded-lg flex items-center justify-center">
+          <mat-icon class="text-xs">policy</mat-icon>
+        </div>
+      </div>
+      
+    </div>
+
     <div class="dashboard-grid">
 
       <!-- Left Panel: Live Watchlist Feed -->
@@ -141,73 +195,190 @@
           </div>
         </div>
 
-        <!-- Narrative Stream (Iterates through retrieved clusters) -->
-        <div class="flex-1 overflow-y-auto pr-1 flex flex-col gap-3">
-          <div class="text-[10px] font-mono text-slate-400 uppercase font-bold tracking-wider px-1">
-            Narrative Clusters Detected
+        <!-- Narrative Stream (Iterates through retrieved clusters / US-006 Sortable Table view) -->
+        <div class="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 min-h-0">
+          <div class="flex justify-between items-center px-1 mb-1">
+            <span class="text-[10px] font-mono text-slate-400 uppercase font-bold tracking-wider">
+              Democracy Watchlist ({{ filteredNarratives().length }})
+            </span>
+            <!-- List vs Table View Mode Toggles -->
+            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 shadow-3xs leading-none shrink-0">
+              <button 
+                type="button"
+                (click)="viewMode.set('cards')" 
+                [class.bg-white]="viewMode() === 'cards'" 
+                [class.shadow-3xs]="viewMode() === 'cards'" 
+                [class.text-blue-600]="viewMode() === 'cards'" 
+                class="px-2 py-1 text-[9px] font-bold rounded-md text-slate-500 hover:text-slate-800 transition flex items-center gap-1 cursor-pointer"
+                title="Cards stream list view"
+              >
+                <mat-icon class="text-xs">view_stream</mat-icon> List
+              </button>
+              <button 
+                type="button"
+                (click)="viewMode.set('table')" 
+                [class.bg-white]="viewMode() === 'table'" 
+                [class.shadow-3xs]="viewMode() === 'table'" 
+                [class.text-blue-600]="viewMode() === 'table'" 
+                class="px-2 py-1 text-[9px] font-bold rounded-md text-slate-500 hover:text-slate-800 transition flex items-center gap-1 cursor-pointer"
+                title="Sortable grid table view (US-006)"
+              >
+                <mat-icon class="text-xs">table_chart</mat-icon> Table
+              </button>
+            </div>
           </div>
 
-          @for (n of filteredNarratives(); track n.id) {
-            <div 
-              (click)="selectedId.set(n.id)"
-              (keydown.enter)="selectedId.set(n.id)"
-              tabindex="0"
-              [class.border-blue-500]="selectedId() === n.id"
-              [class.bg-blue-50/45]="selectedId() === n.id"
-              [class.hover:bg-slate-50]="selectedId() !== n.id"
-              class="cursor-pointer bg-white border border-slate-200 rounded-xl p-4 transition-all relative overflow-hidden focus:outline-none focus:ring-1 focus:ring-blue-500 shadow-2xs"
-            >
-              <!-- Colored category code indicator -->
+          <!-- TABLE MODE VIEW (US-006 Sortable columns, with click action to open detail) -->
+          @if (viewMode() === 'table') {
+            <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 shadow-2xs">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[9px] uppercase font-bold text-slate-500 font-mono tracking-wider">
+                    <th class="py-2.5 px-3 cursor-pointer select-none hover:bg-slate-100 transition" (click)="setSort('name')">
+                      Narrative Title
+                      @if (sortBy() === 'name') {
+                        <span>{{ sortDir() === 'asc' ? ' ▲' : ' ▼' }}</span>
+                      }
+                    </th>
+                    <th class="py-2.5 px-3 cursor-pointer select-none hover:bg-slate-100 transition text-right" (click)="setSort('confidence')">
+                      Coord
+                      @if (sortBy() === 'confidence') {
+                        <span>{{ sortDir() === 'asc' ? ' ▲' : ' ▼' }}</span>
+                      }
+                    </th>
+                    <th class="py-2.5 px-3 cursor-pointer select-none hover:bg-slate-100 transition text-right" (click)="setSort('volume')">
+                      Posts
+                      @if (sortBy() === 'volume') {
+                        <span>{{ sortDir() === 'asc' ? ' ▲' : ' ▼' }}</span>
+                      }
+                    </th>
+                    <th class="py-2.5 px-3 cursor-pointer select-none hover:bg-slate-100 transition text-center" (click)="setSort('severity')">
+                      Risk
+                      @if (sortBy() === 'severity') {
+                        <span>{{ sortDir() === 'asc' ? ' ▲' : ' ▼' }}</span>
+                      }
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-[11px]">
+                  @for (n of filteredNarratives(); track n.id) {
+                    <tr 
+                      (click)="selectedId.set(n.id)"
+                      [class.bg-blue-50/40]="selectedId() === n.id"
+                      [class.font-semibold]="selectedId() === n.id"
+                      class="hover:bg-slate-50 cursor-pointer transition select-none"
+                    >
+                      <td class="py-2 px-3 text-slate-800 truncate max-w-[160px]" [title]="n.name">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-1.5 h-1.5 rounded-full shrink-0"
+                            [class.bg-emerald-500]="n.status === 'organic'"
+                            [class.bg-yellow-500]="n.status === 'suspicious'"
+                            [class.bg-orange-500]="n.status === 'likely_coordinated'"
+                            [class.bg-red-500]="n.status === 'highly_coordinated'"
+                          ></span>
+                          <span>{{ n.name }}</span>
+                        </div>
+                      </td>
+                      <td class="py-2 px-3 text-right font-mono font-bold"
+                        [class.text-emerald-600]="n.status === 'organic'"
+                        [class.text-yellow-605]="n.status === 'suspicious'"
+                        [class.text-orange-600]="n.status === 'likely_coordinated'"
+                        [class.text-red-600]="n.status === 'highly_coordinated'"
+                      >
+                        {{ n.confidence }}%
+                      </td>
+                      <td class="py-2 px-3 text-right font-mono text-slate-600">
+                        {{ n.volume }}
+                      </td>
+                      <td class="py-2 px-3 text-center">
+                        <span class="px-1.5 py-0.5 rounded text-[8px] font-mono uppercase font-bold"
+                          [class.bg-emerald-50]="n.severity === 'Low'"
+                          [class.text-emerald-700]="n.severity === 'Low'"
+                          [class.bg-yellow-50]="n.severity === 'Medium'"
+                          [class.text-yellow-750]="n.severity === 'Medium'"
+                          [class.bg-orange-50]="n.severity === 'High'"
+                          [class.text-orange-700]="n.severity === 'High'"
+                          [class.bg-red-50]="n.severity === 'Critical'"
+                          [class.text-red-700]="n.severity === 'Critical'"
+                        >
+                          {{ n.severity }}
+                        </span>
+                      </td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="4" class="text-center py-8 text-slate-400">
+                        No active narratives found.
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <!-- STANDARD CARDS MODE (Epic 1 layout) -->
+            @for (n of filteredNarratives(); track n.id) {
               <div 
-                [class.bg-emerald-500]="n.status === 'organic'"
-                [class.bg-yellow-500]="n.status === 'suspicious'"
-                [class.bg-orange-500]="n.status === 'likely_coordinated'"
-                [class.bg-red-500]="n.status === 'highly_coordinated'"
-                class="absolute left-0 top-0 bottom-0 w-1.5"
-              ></div>
+                (click)="selectedId.set(n.id)"
+                (keydown.enter)="selectedId.set(n.id)"
+                tabindex="0"
+                [class.border-blue-500]="selectedId() === n.id"
+                [class.bg-blue-50/45]="selectedId() === n.id"
+                [class.hover:bg-slate-50]="selectedId() !== n.id"
+                class="cursor-pointer bg-white border border-slate-200 rounded-xl p-4 transition-all relative overflow-hidden focus:outline-none focus:ring-1 focus:ring-blue-500 shadow-2xs"
+              >
+                <!-- Colored category code indicator -->
+                <div 
+                  [class.bg-emerald-500]="n.status === 'organic'"
+                  [class.bg-yellow-500]="n.status === 'suspicious'"
+                  [class.bg-orange-500]="n.status === 'likely_coordinated'"
+                  [class.bg-red-500]="n.status === 'highly_coordinated'"
+                  class="absolute left-0 top-0 bottom-0 w-1.5"
+                ></div>
 
-              <div class="flex justify-between items-start gap-2 pl-2">
-                <div>
-                  <h3 class="font-display font-semibold text-xs text-slate-800">
-                    {{ n.name }}
-                  </h3>
-                  <p class="text-[11px] text-slate-500 line-clamp-2 mt-1">
-                    {{ n.narrative }}
-                  </p>
+                <div class="flex justify-between items-start gap-2 pl-2">
+                  <div>
+                    <h3 class="font-display font-semibold text-xs text-slate-800">
+                      {{ n.name }}
+                    </h3>
+                    <p class="text-[11px] text-slate-500 line-clamp-2 mt-1">
+                      {{ n.narrative }}
+                    </p>
+                  </div>
+                  
+                  <!-- Confidence scoring badge -->
+                  <div class="flex flex-col items-end">
+                    <span 
+                      [class.text-emerald-600]="n.status === 'organic'"
+                      [class.text-yellow-600]="n.status === 'suspicious'"
+                      [class.text-orange-600]="n.status === 'likely_coordinated'"
+                      [class.text-red-600]="n.status === 'highly_coordinated'"
+                      class="font-mono text-sm font-bold"
+                    >
+                      {{ n.confidence }}%
+                    </span>
+                    <span class="text-[8px] font-mono text-slate-400 uppercase tracking-widest leading-none">
+                      Coord
+                    </span>
+                  </div>
                 </div>
-                
-                <!-- Confidence scoring badge -->
-                <div class="flex flex-col items-end">
-                  <span 
-                    [class.text-emerald-600]="n.status === 'organic'"
-                    [class.text-yellow-600]="n.status === 'suspicious'"
-                    [class.text-orange-600]="n.status === 'likely_coordinated'"
-                    [class.text-red-600]="n.status === 'highly_coordinated'"
-                    class="font-mono text-sm font-bold"
-                  >
-                    {{ n.confidence }}%
+
+                <!-- Brief meta bar -->
+                <div class="flex justify-between items-center text-[10px] text-slate-500 pl-2 mt-3 pt-2 border-t border-slate-100">
+                  <span class="flex items-center gap-1 leading-none">
+                    <mat-icon class="text-xs text-slate-400">groups</mat-icon> {{ n.targetedGroup }}
                   </span>
-                  <span class="text-[8px] font-mono text-slate-400 uppercase tracking-widest leading-none">
-                    Coord
+                  <span class="flex items-center gap-1 font-mono leading-none">
+                    <mat-icon class="text-xs text-slate-400">description</mat-icon> {{ n.volume }} posts
                   </span>
                 </div>
               </div>
-
-              <!-- Brief meta bar -->
-              <div class="flex justify-between items-center text-[10px] text-slate-500 pl-2 mt-3 pt-2 border-t border-slate-100">
-                <span class="flex items-center gap-1 leading-none">
-                  <mat-icon class="text-xs text-slate-400">groups</mat-icon> {{ n.targetedGroup }}
-                </span>
-                <span class="flex items-center gap-1 font-mono leading-none">
-                  <mat-icon class="text-xs text-slate-400">description</mat-icon> {{ n.volume }} posts
-                </span>
+            } @empty {
+              <div class="text-center py-12 text-slate-400 text-xs bg-white rounded-xl border border-slate-200">
+                <mat-icon class="text-3xl block mx-auto mb-2 text-slate-300">inbox</mat-icon>
+                No narratives found matching your search.
               </div>
-            </div>
-          } @empty {
-            <div class="text-center py-12 text-slate-400 text-xs bg-white rounded-xl border border-slate-200">
-              <mat-icon class="text-3xl block mx-auto mb-2 text-slate-300">inbox</mat-icon>
-              No narratives found matching your search.
-            </div>
+            }
           }
         </div>
       </section>
@@ -458,9 +629,9 @@
                       <div class="network-container">
                         @for (edge of cluster.network; track edge.source + edge.target) {
                           <div class="node-chip" [class.node-link-share]="edge.type === 'url_share'" [class.node-link-sync]="edge.type === 'retweet_sync'">
-                            <span class="text-slate-800 font-bold">{{ edge.source }}</span> 
+                            <span class="text-slate-800 font-bold">{{ getAnonymizedHandle(edge.source) }}</span> 
                             <span class="text-slate-400 mx-1">➜</span> 
-                            <span class="text-blue-600 font-semibold">{{ edge.target }}</span>
+                            <span class="text-blue-600 font-semibold">{{ getAnonymizedHandle(edge.target) }}</span>
                             <span class="ml-2 text-[8px] bg-slate-200 text-slate-650 px-1 rounded font-bold">
                               {{ edge.type === 'url_share' ? 'URL SHARE' : 'SYNC SCRIPT' }}
                             </span>
@@ -501,7 +672,7 @@
                     <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col gap-2 hover:border-slate-350 hover:bg-white transition duration-200 shadow-2xs">
                       <div class="flex justify-between items-center text-xs">
                         <div class="flex items-center gap-2">
-                          <span class="font-bold text-slate-800 font-mono">{{ post.handle }}</span>
+                          <span class="font-bold text-slate-800 font-mono">{{ getAnonymizedHandle(post.handle) }}</span>
                           <span class="px-1.5 py-0.5 rounded text-[8px] uppercase bg-slate-200 text-slate-600 font-bold font-mono">
                             {{ post.platform }}
                           </span>
@@ -657,15 +828,35 @@
   <!-- Interactive Sandbox section: Audit Feed Scan Utility -->
   <section class="p-6 bg-slate-100 border-t border-slate-200">
     <div class="max-w-7xl mx-auto">
-      <div class="flex items-center gap-2 mb-4">
-        <div class="w-7 h-7 rounded-md bg-emerald-100 flex items-center justify-center border border-emerald-200 shadow-3xs">
-          <mat-icon class="text-emerald-700 text-sm">radar</mat-icon>
+      <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md bg-emerald-100 flex items-center justify-center border border-emerald-200 shadow-3xs">
+            <mat-icon class="text-emerald-700 text-sm">radar</mat-icon>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-sm text-slate-800">Diagnostic Field Scan Sandbox</h3>
+            <p class="text-[11px] text-slate-500">Pasted or uploaded social posts are parsed. Gemini structures narrative extraction and scores coordination in real-time.</p>
+          </div>
         </div>
-        <div>
-          <h3 class="font-display font-bold text-sm text-slate-800">Diagnostic Field Scan Sandbox</h3>
-          <p class="text-[11px] text-slate-500">Pasted or uploaded social posts are parsed. Gemini structures narrative extraction and scores coordination in real-time.</p>
-        </div>
+
+        <!-- US-003: Core click or file drop uploader -->
+        <label class="cursor-pointer bg-white hover:bg-slate-50 text-blue-600 font-bold text-[11px] py-1.5 px-3 rounded-lg border border-slate-200 shadow-3xs flex items-center gap-1.5 transition select-none">
+          <mat-icon class="text-xs">upload_file</mat-icon>
+          <span>Upload .JSON / .CSV Dataset</span>
+          <input id="dataset-upload-input" type="file" (change)="onFileUpload($event)" accept=".json,.csv" class="hidden">
+        </label>
       </div>
+
+      <!-- US-004: Summary visualization stats of parsed dataset files -->
+      @if (uploadedSummary()) {
+        <div class="mb-4 text-xs bg-sky-50 border border-sky-100 rounded-xl p-3.5 text-sky-900 flex items-start gap-2.5 shadow-3xs font-mono">
+          <mat-icon class="text-sky-655 text-sm shrink-0">info</mat-icon>
+          <div>
+            <strong class="text-sky-950 block text-[10px] uppercase font-bold tracking-wider">Dataset Audit Summary Loaded:</strong>
+            <span class="text-slate-650 mt-1 block leading-normal">{{ uploadedSummary() }}</span>
+          </div>
+        </div>
+      }
 
       <form [formGroup]="customScanForm" (ngSubmit)="scanReactiveFeed()" class="flex flex-col gap-4">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">

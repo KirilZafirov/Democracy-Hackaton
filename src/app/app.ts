@@ -73,6 +73,15 @@ export class App implements OnInit {
   searchTerm = signal<string>('');
   aiAdvisoryReport = signal<string>('');
   
+  // Custom Epic 2 File Upload & Summary states
+  uploadedFileName = signal<string | null>(null);
+  uploadedSummary = signal<string | null>(null);
+  
+  // Custom Epic 3 Table Sort states
+  viewMode = signal<'cards' | 'table'>('cards'); // 'cards' | 'table'
+  sortBy = signal<string>('confidence'); // 'confidence' | 'volume' | 'creationTime' | 'name' | 'severity'
+  sortDir = signal<'asc' | 'desc'>('desc');
+
   // Loading and simulating triggers
   isGeneratingReport = signal<boolean>(false);
   isSimulating = signal<boolean>(false);
@@ -84,12 +93,20 @@ export class App implements OnInit {
     targetGroup: new FormControl('Women politicians & candidates')
   });
 
-  // Computed filtered list
+  // Pre-compiled metrics counters so templates don't require illegal arrow functions (US-005)
+  highCoordRiskCount = computed(() => this.narratives().filter(n => n.confidence >= 80).length);
+  genderedCampaignsCount = computed(() => this.narratives().filter(n => (n.targetedGroup || '').toLowerCase().includes('women')).length);
+  needsReviewCount = computed(() => this.narratives().filter(n => n.confidence >= 35 && n.confidence < 80).length);
+
+  // Computed filtered & sorted list
   filteredNarratives = computed(() => {
     let list = this.narratives();
     const filter = this.genderFilter();
     const search = this.searchTerm().trim().toLowerCase();
+    const sortField = this.sortBy();
+    const dir = this.sortDir();
 
+    // 1. Filter by target group
     if (filter !== 'all') {
       list = list.filter(n => {
         const group = (n.targetedGroup || '').toLowerCase();
@@ -106,6 +123,7 @@ export class App implements OnInit {
       });
     }
 
+    // 2. Filter by search term
     if (search) {
       list = list.filter(n => 
         n.name.toLowerCase().includes(search) || 
@@ -114,6 +132,34 @@ export class App implements OnInit {
         (n.targetedGroup || '').toLowerCase().includes(search)
       );
     }
+
+    // 3. Sort List
+    list = [...list].sort((a, b) => {
+      let valA: string | number = '';
+      let valB: string | number = '';
+
+      if (sortField === 'confidence') {
+        valA = a.confidence;
+        valB = b.confidence;
+      } else if (sortField === 'volume') {
+        valA = a.volume;
+        valB = b.volume;
+      } else if (sortField === 'creationTime') {
+        valA = new Date(a.creationTime).getTime();
+        valB = new Date(b.creationTime).getTime();
+      } else if (sortField === 'name') {
+        valA = a.name.toLowerCase();
+        valB = b.name.toLowerCase();
+      } else if (sortField === 'severity') {
+        const priority: Record<string, number> = { 'Critical': 4, 'High': 3, 'Medium': 2, 'Low': 1 };
+        valA = priority[a.severity] || 0;
+        valB = priority[b.severity] || 0;
+      }
+
+      if (valA < valB) return dir === 'asc' ? -1 : 1;
+      if (valA > valB) return dir === 'asc' ? 1 : -1;
+      return 0;
+    });
 
     return list;
   });
@@ -233,6 +279,96 @@ export class App implements OnInit {
 
   printDossier() {
     window.print();
+  }
+
+  // Obfuscate usernames into hashes to protect identities (US-013)
+  getAnonymizedHandle(handle: string): string {
+    if (!handle) return '';
+    if (handle.startsWith('@SimulatedBot_') || handle.startsWith('@civic_') || handle.startsWith('Hash_')) {
+      return handle;
+    }
+    const clean = handle.replace(/^[@u/]/, '');
+    let hash = 0;
+    for (let i = 0; i < clean.length; i++) {
+      hash = clean.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const hex = Math.abs(hash).toString(16).slice(0, 5).toUpperCase();
+    return `Hash_usr_${hex}`;
+  }
+
+  // Parse CSV or JSON on load (Epic 2: US-003 / US-004)
+  onFileUpload(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.files || input.files.length === 0) return;
+    
+    const file = input.files[0];
+    this.uploadedFileName.set(file.name);
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const text = e.target?.result as string;
+      if (!text) return;
+      
+      let parsedText = '';
+      let numRecords = 0;
+      const platformsDetected = new Set<string>();
+      
+      if (file.name.endsWith('.json')) {
+        try {
+          const json = JSON.parse(text);
+          if (Array.isArray(json)) {
+            numRecords = json.length;
+            parsedText = json.map(item => {
+              if (item.platform) platformsDetected.add(item.platform);
+              return item.text || item.post || item.content || JSON.stringify(item);
+            }).join('\n');
+          } else {
+            numRecords = 1;
+            parsedText = json.text || json.post || json.content || text;
+            if (json.platform) platformsDetected.add(json.platform);
+          }
+        } catch {
+          parsedText = text;
+          numRecords = text.split('\n').filter(l => l.trim()).length;
+        }
+      } else if (file.name.endsWith('.csv')) {
+        const lines = text.split('\n').filter(l => l.trim());
+        numRecords = Math.max(0, lines.length - 1);
+        parsedText = lines.slice(1).map(line => {
+          const cols = line.split(',');
+          const textCol = cols.find(c => c.length > 15) || cols[0] || line;
+          return textCol.replace(/^"|"$/g, '');
+        }).join('\n');
+        
+        if (text.toLowerCase().includes('twitter') || text.toLowerCase().includes(',x,')) platformsDetected.add('X');
+        if (text.toLowerCase().includes('reddit')) platformsDetected.add('Reddit');
+        if (text.toLowerCase().includes('mastodon')) platformsDetected.add('Mastodon');
+      } else {
+        parsedText = text;
+        numRecords = text.split('\n').filter(l => l.trim()).length;
+      }
+      
+      if (platformsDetected.size === 0) {
+        platformsDetected.add('X');
+        platformsDetected.add('Reddit');
+      }
+      
+      const pList = Array.from(platformsDetected).join(', ');
+      this.customScanForm.get('postsText')?.setValue(parsedText);
+      this.uploadedSummary.set(`Parsed ${numRecords} posts across: [${pList}]. Loaded from "${file.name}".`);
+    };
+    
+    reader.readAsText(file);
+  }
+
+  // Sort and direction control (US-006)
+  setSort(column: string) {
+    if (this.sortBy() === column) {
+      this.sortDir.set(this.sortDir() === 'asc' ? 'desc' : 'asc');
+    } else {
+      this.sortBy.set(column);
+      this.sortDir.set('desc');
+    }
   }
 
   // Basic markdown utility renderer for presentation in HTML safely
